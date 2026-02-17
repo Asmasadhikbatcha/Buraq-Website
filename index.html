@@ -1,0 +1,414 @@
+--- START OF FILE text/plain ---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BURAQ | Royal Indian Luxury</title>
+    
+    <!-- Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+
+    <style>
+        /* Only Importing Cinzel as requested */
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap');
+        
+        :root {
+            --royal-maroon: #5B0F1A;
+            --deep-wine: #3D0B12;
+            --luxury-gold: #D4AF37;
+            --champagne-gold: #E6C86E;
+            --ivory: #F8F5F0;
+            --charcoal: #020617;
+            --hero-navy: #050b18;
+            --legend-blue: #7b8cff;
+        }
+
+        /* Set Cinzel as the global font for everything */
+        * {
+            font-family: 'Cinzel', serif !important;
+        }
+
+        body { 
+            background-color: var(--ivory); 
+            scroll-behavior: smooth; 
+            overflow-x: hidden; 
+            color: #1a1a1a; 
+        }
+
+        /* --- NAVIGATION --- */
+        .nav-maroon {
+            background-color: var(--royal-maroon);
+            border-bottom: 2px solid var(--luxury-gold);
+            transition: all 0.3s ease;
+        }
+        .nav-link-gold {
+            color: var(--luxury-gold);
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            transition: all 0.3s ease;
+        }
+        .nav-link-gold:hover { color: var(--champagne-gold); transform: translateY(-2px); }
+
+        /* --- HERO SECTION --- */
+        .hero-dark {
+            background-color: #5B0F1A ;
+            background-image: url("https://www.transparenttextures.com/patterns/stardust.png");
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            /* Added perspective for the child 3D elements */
+            perspective: 1000px;
+        }
+        
+        /* MODIFIED 3D EFFECT ON HERO TEXT: Added perspective rotation and deep shadow */
+        .hero-dark h1 {
+            transform: rotateY(-10deg) rotateX(5deg);
+            text-shadow: 
+                4px 4px 0px rgba(0,0,0,0.2),
+                8px 8px 15px rgba(0,0,0,0.4);
+            transform-style: preserve-3d;
+        }
+
+        .text-legend { color: #D4AF37; }
+        
+        .btn-outline-gold {
+            border: 1px solid var(--luxury-gold);
+            color: var(--luxury-gold);
+            transition: all 0.3s ease;
+        }
+        .btn-outline-gold:hover { background: var(--luxury-gold); color: var(--hero-navy); }
+
+        .btn-outline-white {
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .btn-outline-white:hover { border-color: white; background: rgba(255, 255, 255, 0.1); }
+
+        /* --- PRODUCT CARDS --- */
+        .product-card { background: white; transition: all 0.5s cubic-bezier(0.2, 0, 0, 1); border: 1px solid transparent; }
+        .product-card:hover { transform: translateY(-12px); border-color: var(--luxury-gold); }
+        .product-card-overlay { background: rgba(5, 11, 24, 0.7); opacity: 0; transition: opacity 0.4s ease; }
+        .product-card:hover .product-card-overlay { opacity: 1; }
+        
+        .btn-visit {
+            background: white; color: var(--royal-maroon);
+            border-radius: 99px; padding: 12px 35px;
+            font-weight: 800; font-size: 13px; text-transform: uppercase;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transform: translateY(20px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .product-card:hover .btn-visit { transform: translateY(0); }
+
+        /* --- OVERLAYS & CART --- */
+        #detail-page, #archive-overlay {
+            position: fixed; inset: 0; background: var(--ivory);
+            z-index: 2000; transform: translateY(100%);
+            transition: transform 0.6s cubic-bezier(0.85, 0, 0.15, 1);
+            overflow-y: auto;
+        }
+        .compact-nav {
+            position: sticky; top: 0; height: 60px; background: var(--royal-maroon);
+            display: flex; align-items: center; padding: 0 30px; z-index: 100;
+            border-bottom: 1px solid var(--luxury-gold);
+        }
+
+        .btn-armory {
+            background-color: var(--royal-maroon);
+            color: var(--luxury-gold);
+            padding: 20px; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 3px; font-size: 14px; border-radius: 12px;
+            width: 100%; border: 1px solid var(--luxury-gold);
+            transition: all 0.3s ease;
+        }
+
+        /* MODIFIED 3D EFFECT ON GOLD TITLES: Added layered drop-shadow for an 'extruded' metal look */
+        .gold-text {
+            background: linear-gradient(to right, var(--luxury-gold), var(--champagne-gold));
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent;
+            /* Creates a 3D bevel/lift effect while keeping colors the same */
+            filter: drop-shadow(1px 1px 0px rgba(180, 138, 29, 0.8)) 
+                    drop-shadow(2px 2px 2px rgba(0,0,0,0.3));
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav id="main-nav" class="nav-maroon fixed top-0 w-full z-[1500]">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-10">
+                <div class="flex items-center gap-4 cursor-pointer" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                    <img src="https://i.pinimg.com/originals/ca/84/0b/ca840bbcbc3259a8b3bdc66b6e6c703d.jpg" class="h-12 w-12 rounded-full border border-luxury-gold object-cover">
+                    <span class="text-2xl font-bold gold-text uppercase">BURAQ</span>
+                </div>
+                <div class="hidden lg:flex gap-10 text-[10px] uppercase">
+                    <a href="#heritage" class="nav-link-gold">Heritage</a>
+                    <a href="#wedding" class="nav-link-gold">Wedding</a>
+                    <a href="#formal" class="nav-link-gold">Formal</a>
+                    <a href="#legend" class="nav-link-gold">Legend</a>
+                </div>
+            </div>
+            <div class="flex items-center gap-6" style="color: var(--luxury-gold);">
+                <i data-lucide="search" class="w-5 h-5 cursor-pointer hover:text-white"></i>
+                <div class="relative cursor-pointer" onclick="toggleCart()">
+                    <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-white text-black text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero-dark relative overflow-hidden pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center w-full z-10">
+            <div class="text-white">
+                <h1 class="text-7xl md:text-8xl font-black leading-[0.9] mb-8">
+                    WEAR<br>THE<br><span class="text-legend">LEGEND.</span>
+                </h1>
+                
+                <div class="space-y-2 mb-10">
+                    <p class="text-white/100 font-light tracking-wide">
+                        "From the celestial stables to your wardrobe."
+                    </p>
+                    <p class="text-white/100 text-lg font-medium">
+                        Fusing mythical inspiration with vanguard tailoring.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <button class="btn-outline-gold px-10 py-4 rounded-full text-[11px] font-black uppercase tracking-[0.2em]" 
+                            onclick="document.getElementById('heritage').scrollIntoView()">
+                        Shop Heritage
+                    </button>
+                    <button class="btn-outline-gold px-10 py-4 rounded-full text-[11px] font-black uppercase tracking-[0.2em]"
+                            onclick="document.getElementById('legend').scrollIntoView()">
+                        Explore Legend
+                    </button>
+                </div>
+            </div>
+
+            <div class="h-[500px] lg:h-[650px] relative">
+                <model-viewer 
+                    src="https://raw.githubusercontent.com/KhronosGroup/glTF-Sample-Models/master/2.0/MaterialsVariantsShoe/glTF-Binary/MaterialsVariantsShoe.glb" 
+                    ar camera-controls auto-rotate shadow-intensity="2" exposure="1"
+                    class="w-full h-full">
+                </model-viewer>
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 bg-blue-500/10 blur-[120px] rounded-full -z-10"></div>
+            </div>
+        </div>
+    </header>
+
+    <main id="store-grid" class="max-w-7xl mx-auto px-6 py-32"></main>
+
+    <!-- FOOTER -->
+    <footer class="bg-[#5b0f1a] text-white py-24 px-6 border-t-4 border-luxury-gold">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-3 gap-16">
+            <div>
+                <div class="flex items-center gap-4 mb-8">
+                    <img src="https://i.pinimg.com/originals/ca/84/0b/ca840bbcbc3259a8b3bdc66b6e6c703d.jpg" class="h-14 w-14 rounded-full border border-luxury-gold">
+                    <span class="text-3xl font-bold gold-text">BURAQ</span>
+                </div>
+                <h4 class="text-luxury-gold font-bold uppercase tracking-widest mb-4">Headquarters</h4>
+                <p class="text-sm text-white/70">No. 21, Crescent Avenue, Royal Enclave<br>Chennai – 600028, India</p>
+            </div>
+            <div>
+                <h4 class="text-luxury-gold font-bold uppercase tracking-widest mb-6">Collections</h4>
+                <div class="flex flex-col space-y-3 text-sm text-white/70">
+                    <span class="hover:text-luxury-gold cursor-pointer" onclick="document.getElementById('heritage').scrollIntoView()">Buraq Heritage</span>
+                    <span class="hover:text-luxury-gold cursor-pointer" onclick="document.getElementById('wedding').scrollIntoView()">Buraq Wedding</span>
+                    <span class="hover:text-luxury-gold cursor-pointer" onclick="document.getElementById('formal').scrollIntoView()">Buraq Formal Luxury</span>
+                    <span class="hover:text-luxury-gold cursor-pointer" onclick="document.getElementById('legend').scrollIntoView()">Buraq Legend</span>
+                    <span class="hover:text-luxury-gold cursor-pointer" onclick="document.getElementById('minimal').scrollIntoView()">Buraq Minimal</span>
+                </div>
+            </div>
+            <div>
+                <h4 class="text-luxury-gold font-bold uppercase tracking-widest mb-6">Concierge</h4>
+                <p class="text-sm text-white/70">Email: concierge@buraq.in</p>
+                <div class="flex gap-4 mt-6">
+                    <i data-lucide="instagram" class="w-5 h-5 cursor-pointer hover:text-luxury-gold"></i>
+                    <i data-lucide="twitter" class="w-5 h-5 cursor-pointer hover:text-luxury-gold"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="detail-page">
+        <div class="compact-nav">
+            <button onclick="closeDetail()" class="flex items-center gap-2 text-[11px] font-bold uppercase text-luxury-gold" style="color:#D4AF37;">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i> Back
+            </button>
+        </div>
+        <div id="detail-content" class="max-w-7xl mx-auto p-10 md:p-20"></div>
+    </div>
+
+    <div id="archive-overlay">
+        <div class="compact-nav">
+            <button onclick="closeArchive()" class="flex items-center gap-2 text-[11px] font-bold uppercase text-luxury-gold" style="color:#D4AF37;" >
+                <i data-lucide="arrow-left" class="w-4 h-4" ></i> Return
+            </button>
+            <div id="archive-title" class="text-xl font-bold gold-text uppercase ml-10">ARCHIVE</div>
+        </div>
+        <div id="archive-content" class="max-w-7xl mx-auto px-6 py-20 grid grid-cols-2 lg:grid-cols-4 gap-12"></div>
+    </div>
+
+    <!-- CART DRAWER (Renamed to Shopping Cart) -->
+    <div id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl translate-x-full flex flex-col p-8 z-[3000] transition-transform duration-500">
+        <div class="flex justify-between items-center mb-8 border-b pb-6">
+            <h3 class="text-xl font-bold text-royal-maroon uppercase">Shopping Cart</h3>
+            <button onclick="toggleCart()"><i data-lucide="x"></i></button>
+        </div>
+        <div id="cart-items" class="flex-grow overflow-y-auto space-y-6"></div>
+        <div class="border-t pt-8">
+            <div class="flex justify-between text-2xl font-bold mb-8 text-royal-maroon"><span>Total</span><span id="cart-total">₹0</span></div>
+            <button class="btn-armory">Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <script>
+        const imageLibrary = {
+            heritage: ["https://blackberrys.com/cdn/shop/files/Two_Piece_Black_Textured_Formal_Suit_Trizer_CP002222Z1_image1.jpg?v=1731416356&width=600","https://blackberrys.com/cdn/shop/files/Two_Piece_Navy_Textured_Formal_Suit_Palio-CP002200N1-image1_730a7369-003f-4b1b-9c9f-edf7510f4ba8.jpg?v=1755512946&width=600","https://blackberrys.com/cdn/shop/files/Gold_Dust_Stripe_Blazers_Ciroc-CJ002550K4-image1_533x.jpg?v=1758108661","https://blackberrys.com/cdn/shop/files/Olive_Stripe_Blazers_Ciroc-CJ002550V1-image1.jpg?v=1758108708&width=500","https://blackberrys.com/cdn/shop/files/CASUALLY_FORMAL.jpg?v=1742886282&width=500","https://blackberrys.com/cdn/shop/files/MODERN_SILHOUETTE.jpg?v=1742886282&width=500","https://blackberrys.com/cdn/shop/files/Olive_Techpro_Stripe_Blazer_Siesta-CJ002632V1-image3.jpg?v=1765701551&width=500","https://blackberrys.com/cdn/shop/files/Off_White_Techpro_Textured_Blazers_Bowmore-CJ002552A1-image8.jpg?v=1759742580&width=500"],
+            wedding: ["https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw0936b874/images/hires/F25/Men/F25MR7B_Cream_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dwdf509ec5/images/hires/F25/Men/F25MR61B_Wine_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw246755d6/images/hires/F25/Men/F25MR3J_Black_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw3792e0e3/images/hires/F25/Men/F25MR30SR_CHAMPAGNE_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dweb69c428/images/hires/F25/Men/F25MR29SR_Navy_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw743bac9c/images/hires/F25/Men/F25MR14J_Black_1.jpg?sw=1400&sh=2100&sm=fit&strip=false","https://www.anitadongre.com/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw01a4f4d5/images/hires/S22/admens_f21b15rs_sage_green_1.jpg","https://www.anitadongre.com/dw/image/v2/BGCX_PRD/on/demandware.static/-/Sites-masterCatalog_AD_India/default/dw20fd7927/images/hires/S25/Mens/S25MR13J_BLWH_1.jpg?sw=1400&sh=2100&sm=fit&strip=false"],
+            formal: ["https://imagescdn.louisphilippe.com/img/app/product/4/40016093-22309797.jpg?auto=format&w=390","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/LightBlueShirtwithCharcoalGreyTrouser.webp?v=1766828613","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/PinkShirtwithDarkGreyTrouser.webp?v=1766828655","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/LavenderShirtwithBlackTrouser.webp?v=1766828688","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/BeigeShirtwithBrownTrouser.webp?v=1766828728","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/SkyBlueFormalShirtwithCreamorOff-WhiteTrouser.webp?v=1766828756","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/BlackFormalShirtwithGreyTrouser.webp?v=1766828787","https://cdn.shopify.com/s/files/1/0669/7621/9417/files/WhiteShirtwithOliveGreenTrouser.webp?v=1766828854"],
+            legend: ["https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1749821650_4227161.jpg?w=480&dpr=2","https://prod-img.thesouledstore.com/public/theSoul/uploads/catalog/product/1770467378_3371828.jpg?w=480&dpr=2","https://banjaaran.in/cdn/shop/files/06724_Banjaaran-09_03.jpg?v=1720687293&width=990","https://www.aldoshoes.in/on/demandware.static/-/Sites-aldo_master_catalog/default/dw50d3505f/large/DEBONAIRA-IN007008_6.jpg","https://m.media-amazon.com/images/I/71S4WwoW3RL._AC_UL480_FMwebp_QL65_.jpg","https://m.media-amazon.com/images/I/81rgkuUDE4L._AC_UL480_FMwebp_QL65_.jpg","https://www.aldoshoes.in/on/demandware.static/-/Sites-aldo_master_catalog/default/dwff702b1f/large/FENDERA-IN007029_6.jpg","https://www.aldoshoes.in/on/demandware.static/-/Sites-aldo_master_catalog/default/dwdd4ec56f/large/nathona-in220043_2.jpg"],
+            minimal: ["https://in.danielwellington.com/cdn/shop/files/zqsyoa8hihqqrcj7kuaf.jpg?v=1750227250","https://in.danielwellington.com/cdn/shop/files/g56ztyetsv4trei3j3a8.png?v=1750227249","https://in.danielwellington.com/cdn/shop/files/adu5rn8d0gnrhwpuhwcu.png?v=1687781454","https://in.danielwellington.com/cdn/shop/products/83b7cae0f97e6f6b7eb5c9cc7a8e9480918598c7.png?v=1679929417","https://in.danielwellington.com/cdn/shop/products/a1a8745ff9f8a2950f114b12ddddc55ca1395435.png?v=1690281294","https://in.danielwellington.com/cdn/shop/products/ae326bb7d371005df601c0e172f81f594cb1e5b6.png?v=1686815188","https://in.danielwellington.com/cdn/shop/products/a2ff1cbe247505c988b7b0013bdf45a7d5af3204.png?v=1679929590&width=540","https://in.danielwellington.com/cdn/shop/products/380e0c80309d9ba37e5c994d77baf442d7fd4e4c.png?v=1679929629"]
+        };
+
+        const collections = [
+            { id: 'heritage', title: 'Buraq Heritage', items: ["Rajputana Blazer", "Indus Charcoal Suit", "Varanasi Silk Tux", "Imperial Bandhgala", "Regency Classic", "Mughal Cut Tux", "Royal Siesta Piece", "Ivory Bowmore"] },
+            { id: 'wedding', title: 'Buraq Wedding', items: ["Devam Sherwani", "Royal Maroon Achkan", "Ebony Night Sherwani", "Champagne Kurta", "Navy Celestial Set", "Onyx Royal Jacket", "Sage Emerald Kurta", "Legend Monochrome"] },
+            { id: 'formal', title: 'Buraq Formal Luxury', items: ["Azure Oxford", "Glacier Blue Formal", "Rose Ethereal Cotton", "Lavender Night Silk", "Sandstone Luxe", "Cream Divinity Shirt", "Midnight Charcoal", "Olive Heritage"] },
+            { id: 'legend', title: 'Buraq Legend', items: ["Rearing Stallion Boot", "Winged Gold Loafer", "Sandstone Desert Jutti", "Ebony Royal Oxford", "Gilded Trek Boot", "Divine Motion Sneaker", "Vanguard Leather", "Grand Sultan Shoe"] },
+            { id: 'minimal', title: 'Buraq Minimal', items: ["Gold Mesh Classic", "Silver Night Dial", "Regal Obsidian", "Champagne Chrono", "Vintage Copper", "Minimal Zenith", "Aero Gilded Piece", "Ethereal Sand"] }
+        ];
+
+        let cart = [];
+        const products = [];
+        const formatINR = (v) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(v);
+
+        function initStore() {
+            const grid = document.getElementById('store-grid');
+            let globalIdx = 0;
+            collections.forEach((cat) => {
+                const section = document.createElement('section');
+                section.id = cat.id; section.className = "mb-24 scroll-mt-24";
+                let cards = '';
+                for(let i=0; i<8; i++) {
+                    const price = Math.floor(Math.random() * 45000 + 12000);
+                    const prodId = `prod-${globalIdx}`;
+                    const imgUrl = imageLibrary[cat.id][i];
+                    products.push({ id: prodId, name: cat.items[i], price, image: imgUrl, brand: cat.title, catId: cat.id });
+                    cards += `
+                        <div class="product-card group relative rounded-2xl cursor-pointer" onclick="openDetail('${prodId}')">
+                            <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-6 border border-luxury-gold/10">
+                                <img src="${imgUrl}" class="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110">
+                                <div class="product-card-overlay absolute inset-0 flex items-center justify-center">
+                                    <button class="btn-visit">View Item</button>
+                                </div>
+                            </div>
+                            <div class="px-2">
+                                <h4 class="font-bold text-royal-maroon text-sm mb-1 uppercase">${cat.items[i]}</h4>
+                                <p class="text-luxury-gold font-bold">${formatINR(price)}</p>
+                            </div>
+                        </div>`;
+                    globalIdx++;
+                }
+                section.innerHTML = `
+                    <div class="flex justify-between items-end mb-12 border-b-2 border-luxury-gold/20 pb-6">
+                        <h3 class="text-4xl font-bold text-royal-maroon uppercase">${cat.title}</h3>
+                        <button onclick="openArchive('${cat.id}')" class="text-[10px] font-black tracking-widest text-royal-maroon hover:text-luxury-gold uppercase underline underline-offset-8">Explore Archive</button>
+                    </div>
+                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-12">${cards}</div>`;
+                grid.appendChild(section);
+            });
+            lucide.createIcons();
+        }
+
+        function openDetail(id) {
+            const p = products.find(x => x.id === id);
+            document.getElementById('detail-content').innerHTML = `
+                <div class="grid lg:grid-cols-2 gap-16 items-start">
+                    <div class="rounded-[2rem] overflow-hidden aspect-[3/4] shadow-2xl border-4 border-luxury-gold/10">
+                        <img src="${p.image}" class="w-full h-full object-cover">
+                    </div>
+                    <div class="py-4 lg:py-10 space-y-10">
+                        <div>
+                            <span class="text-royal-maroon font-bold text-xs uppercase tracking-[0.4em] mb-4 block">${p.brand}</span>
+                            <h2 class="text-5xl font-bold text-royal-maroon leading-tight uppercase">${p.name}</h2>
+                            <p class="text-4xl gold-text mt-4 font-bold">${formatINR(p.price)}</p>
+                        </div>
+                        <p class="text-charcoal/70 text-lg leading-relaxed italic">"Reserved for the visionary. This limited Buraq masterwork combines the resilience of our mythical stallion with the delicate touch of high luxury."</p>
+                        <div class="pt-8 border-t border-luxury-gold/20">
+                            <!-- UPDATED TO ADD TO CART -->
+                            <button onclick="addToBag('${p.id}')" class="btn-armory">Add To Cart</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.getElementById('detail-page').style.transform = 'translateY(0)';
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetail() { document.getElementById('detail-page').style.transform = 'translateY(100%)'; document.body.style.overflow = 'auto'; }
+        
+        function openArchive(catId) {
+            const cat = collections.find(c => c.id === catId);
+            const filtered = products.filter(p => p.catId === catId);
+            document.getElementById('archive-title').innerText = `${cat.title} Archive`;
+            document.getElementById('archive-content').innerHTML = filtered.map(p => `
+                <div class="product-card group relative rounded-2xl cursor-pointer" onclick="openDetail('${p.id}')">
+                    <div class="relative aspect-[3/4] rounded-xl overflow-hidden bg-white mb-6">
+                        <img src="${p.image}" class="w-full h-full object-cover">
+                    </div>
+                    <h4 class="font-bold text-royal-maroon text-sm uppercase">${p.name}</h4>
+                    <p class="text-luxury-gold font-bold">${formatINR(p.price)}</p>
+                </div>`).join('');
+            document.getElementById('archive-overlay').style.transform = 'translateY(0)';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeArchive() { document.getElementById('archive-overlay').style.transform = 'translateY(100%)'; document.body.style.overflow = 'auto'; }
+
+        function toggleCart() { 
+            const cartDiv = document.getElementById('cart-drawer');
+            cartDiv.style.transform = cartDiv.style.transform === 'translateX(0%)' ? 'translateX(100%)' : 'translateX(0%)'; 
+        }
+
+        function addToBag(id) {
+            const p = products.find(x => x.id === id);
+            cart.push(p); updateCart(); toggleCart();
+        }
+
+        function updateCart() {
+            const container = document.getElementById('cart-items');
+            document.getElementById('cart-count').innerText = cart.length;
+            if(cart.length === 0) { 
+                container.innerHTML = `<p class="text-center py-20 italic">Your cart is empty.</p>`; 
+                document.getElementById('cart-total').innerText = "₹0"; 
+                return; 
+            }
+            container.innerHTML = cart.map((item, idx) => `
+                <div class="flex gap-5 border-b border-ivory pb-4 items-center">
+                    <img src="${item.image}" class="w-16 h-20 object-cover rounded-lg">
+                    <div class="flex-grow">
+                        <h5 class="font-bold text-xs uppercase text-royal-maroon">${item.name}</h5>
+                        <p class="text-luxury-gold font-bold text-xs">${formatINR(item.price)}</p>
+                        <button onclick="removeFromCart(${idx})" class="text-[9px] font-black text-royal-maroon uppercase mt-2">Remove</button>
+                    </div>
+                </div>`).join('');
+            const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+            document.getElementById('cart-total').innerText = formatINR(total);
+        }
+
+        function removeFromCart(idx) { cart.splice(idx, 1); updateCart(); }
+
+        window.onload = () => { initStore(); lucide.createIcons(); };
+    </script>
+</body>
+</html>
